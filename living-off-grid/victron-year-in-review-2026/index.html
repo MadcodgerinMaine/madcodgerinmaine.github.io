@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Victron’s Year in Review:&nbsp; Why February Was Our Best Solar Month — Madcodger</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="sitehead">
+  <a href="/"><img class="navlogo" src="/images/logo.webp" alt="Madcodger"></a>
+  <nav>
+    <a href="/">Home</a><a href="/tools-apps/">Tools &amp; Apps</a><a href="/living-off-grid/">Living Off Grid</a><a href="/growing-building/">Growing + Building</a><a href="/opinions-rants/">Opinions + Rants</a><a href="/about-me/">About Me</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a>
+  </nav>
+</header>
+<main class="article">
+<p class="crumb"><a href="/living-off-grid/">&larr; Living Off Grid</a></p>
+<h1>Victron’s Year in Review:&nbsp; Why February Was Our Best Solar Month</h1>
+<figure class="lead"><img src="/images/posts/victron-2026-balanced.jpg" alt="Victron Year in Review card showing 2,962 kWh produced and 2,969 kWh consumed"></figure>
+<article>
+<p>I spend a fair amount of time in the blog discussing the solar power system for the house because it’s the largest system on the property, and where we use (and produce) the most energy. But we have several buildings, and each has its own, autonomous solar power-battery system. The second largest building is my wife’s art studio, which also serves as our guest house when we get overnight guests. We occasionally entertain there as well, for things like a dinner or pizza parties. The system there uses two EG4 wall mount batteries but the rest of the equipment is from Victron, as is the case for some other buildings on the property. I use their excellent Victron Remote Management (VRM) service (still free, which amazes me) to monitor these buildings in addition to a local data feed to Home Assistant.</p>
+<p>Victron just sent me a “Year in Review” for each of these buildings. Here’s some of that information for the Studio. It’s the solar version of those year-end summaries the music apps send out, and I expected to glance at it and move on. But it turned out to be a tidy picture of how an off-grid system behaves, and of why our numbers may look backwards to anyone accustomed to grid-tied solar.</p>
+<h2 id="made-and-used">Made 2,962 kWh, used 2,969 kWh</h2>
+<p>Victron’s headline is “Almost perfectly balanced.” The Studio produced 2,962 kWh in 2026 and used 2,969 kWh, a difference of 7 kWh. That sounds like remarkable planning. It isn’t. An off-grid system can’t send extra power anywhere, so over a year, production and use should match. When the batteries are full and nothing is asking for power, the charge controllers simply stop taking what the panels offer. The 7 kWh is just the batteries being a little less full when Victron took its snapshot than they were on New Year’s Day.</p>
+<p>The part I do like:&nbsp; Every kWh on the “used” side came from the sun. Victron logged nothing from a generator or any other outside source all year, because we didn’t need electricity from any other source all year in this building.</p>
+<h2 id="february-beat-june">February beat June, four to one</h2>
+<figure><img src="/images/posts/victron-2026-solar-year.jpg" alt="Victron chart of solar yield by month, with February highlighted as the best month at 528 kWh"></figure>
+<p>Our best month was February, at 528 kWh. June, with the longest days of the year, made about 125 kWh. January, February and November together produced 46% of the year’s solar. Anyone with grid-tied panels would assume something is broken. Nothing is. The panels could have made far more in June. They just had no reason to. The Studio was designed for energy efficiency, and we’re in Maine, so it uses very little electricity in summer. The batteries fill early and the array sits mostly idle for the rest of the day because our need for cooling is modest.</p>
+<p>Winter is different because we give the system a job. We have radiant hydronic heat (a warm floor) in this building as the primary heat source, and it does have a propane-fueled boiler. But on sunny, cold days, Home Assistant turns on the electric elements in the Studio’s buffer tank and stores the surplus as heat in the radiant slab, in place of burning propane. (I wrote about that in another post, “<a href="/living-off-grid/supercharging-a-radiant-slab/">Supercharging a Radiant Slab with Off-Grid Solar</a>”.) That is about 4,600 W of load that runs only when the sun can carry it. It also helps that the Studio’s panels sit at 45° on the roof, with another row mounted vertically on the south wall. Both favor a low winter sun, and snow doesn’t stick to a vertical panel. Using available sun to help warm the slab really cuts down on our need for propane, and we plan to make more use of the Mitsubishi air-air heat pump we installed primarily for the limited cooling needs we do have, to help with heating needs in the early morning, before the sun comes up. So, this season will rely even more on the sun, and less on propane.</p>
+<h2 id="use-follows-the-sun">Use follows the sun</h2>
+<figure><img src="/images/posts/victron-2026-consumption.jpg" alt="Victron chart of energy consumption by month, highest in February and lowest in September"></figure>
+<p>The consumption chart tells the same story from the other side. February was the busiest month, at about 469 kWh, and September the quietest, at about 119 kWh. That isn’t us being wasteful in winter. Most of the winter “use” is heat we chose to make because the energy was there.</p>
+<h2 id="best-day-busiest-day">The best solar day was also the busiest day</h2>
+<figure><img src="/images/posts/victron-2026-peak-solar-day.jpg" alt="Victron card showing the best solar day of the year, 17 November 2026, at 39.6 kWh"></figure>
+<figure><img src="/images/posts/victron-2026-highs-and-lows.jpg" alt="Victron card showing the most energy used on 17 November, 36.9 kWh, and the least on 4 March, 2.5 kWh"></figure>
+<p>On November 17 the Studio produced 39.6 kWh, its best day of the year. It also used 36.9 kWh that day, its busiest day of the year. That is not a coincidence. About 34 of those kWh went straight from the panels to the loads without ever passing through the batteries, which is what a full day of running the buffer tank elements looks like. In the week before, the whole building was using only 3 to 8 kWh a day.</p>
+<figure><img src="/images/posts/victron-2026-power-in-perspective.jpg" alt="Victron card showing that the best solar day was enough for 220 km in an electric car, 5 days of power for a typical home, or more than 2,600 phone charges"></figure>
+<p>Victron puts that one day in perspective:&nbsp; Enough for 220 km (about 137 miles) in an electric car, more than 2,600 phone charges, or 5 days of power for a “typical home.” Victron is a Dutch company, and that last one gives it away. It works out to only about 8 kWh a day, and the average American home uses closer to 30 kWh! The same card shows our average day at 8.8 kWh, so November 17 was about four and a half average days in one.</p>
+<p>The quietest day was March 4, at 2.5 kWh. That works out to about 100 watts around the clock:&nbsp; The building idling with nobody in it.</p>
+<h2 id="how-it-compares">How it compares</h2>
+<figure><img src="/images/posts/victron-2026-how-it-compares.jpg" alt="Victron chart comparing the Studio with 28,420 systems in the region, with the Studio in the highest bar"></figure>
+<p>Victron says the Studio produced more than most of the 28,420 systems in “my region,” and the chart puts us in the very last bar on the right. I don’t know how Victron draws the region, or whether it adjusts for the size of the system, so I’m not going to brag about it. But it is a funny result for a system that spends many days “at idle”.</p>
+<h2 id="the-carbon-math">The carbon math, with a grain of salt</h2>
+<figure><img src="/images/posts/victron-2026-co2-savings.jpg" alt="Victron card showing 1,481 kg of CO2 avoided in 2026, a carbon footprint of 1,485 kg, 100% covered by solar, equal to about 74 trees working for a year"></figure>
+<p>Victron credits the Studio with 1,481 kg of CO₂ avoided (about 3,265 pounds), or “about 74 trees, working for a year.” That is simply half a kilogram for every kWh we produced, a generic figure for power “that would have emitted CO₂.” Off grid, there was never any utility power to replace, so I take the number loosely. What the Studio’s solar really replaced, at least in winter, was propane, and that is the part I care about. Well, that and my ongoing love of not needing anything from a power utility! The line I like better is the one beside it:&nbsp; “Covered by solar, 100%.” As for the trees, I’ll take them, though Maine is not short of the real thing.</p>
+<h2 id="footnote-and-takeaway">One footnote, and the takeaway</h2>
+<p>The review lists December as our lowest month. That is only because this data was put together with about a day of December in it. Five days in, December had already made 131 kWh, more than all of June. I don’t yet know if Victron will keep updating this info for the rest of the month, but what they’ve already supplied was enough for me to write about it.</p>
+<p>The takeaway:&nbsp; Off grid, a production number tells you how much you used, not how much sun you had. We did add another 4 kW of panels to the roof this fall so that we can rely on the sun even more. But often, the way to “make” more solar is to find something worthwhile to do with the energy. For us, that is heat, and even more of it will come from the sun this season. If you want the daily numbers, they are on the <a href="/living-off-grid/2026-solar-power-data/">2026 solar data page</a>, which we update each day.</p>
+</article>
+</main>
+<footer class="sitefoot">&copy; 2022&ndash;2026 Madcodger. All rights reserved. &middot; <a href="/privacy-policy/">Privacy Policy</a></footer>
+</body>
+</html>
