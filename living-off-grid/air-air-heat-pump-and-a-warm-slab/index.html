@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>An Air-Air Heat Pump and a Warm Slab:&nbsp; How the Two Work Together in Our Studio — Madcodger</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="sitehead">
+  <a href="/"><img class="navlogo" src="/images/logo.webp" alt="Madcodger"></a>
+  <nav>
+    <a href="/">Home</a><a href="/tools-apps/">Tools &amp; Apps</a><a href="/living-off-grid/">Living Off Grid</a><a href="/growing-building/">Growing + Building</a><a href="/opinions-rants/">Opinions + Rants</a><a href="/about-me/">About Me</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a>
+  </nav>
+</header>
+<main class="article">
+<p class="crumb"><a href="/living-off-grid/">&larr; Living Off Grid</a></p>
+<h1>An Air-Air Heat Pump and a Warm Slab:&nbsp; How the Two Work Together in Our Studio</h1>
+<figure class="lead"><img src="/images/posts/heat-pump-warm-slab-both-running.jpg" alt="Victron display with the heat pump and a supercharging session both running, 6,125 W of AC loads"></figure>
+<article>
+<p>A few weeks ago I wrote about how we <a href="/living-off-grid/supercharging-a-radiant-slab/">supercharge a radiant slab with off-grid solar</a>. This is a short follow-up on something that has turned out to work really well in the studio:&nbsp; Pairing those slab sessions with the studio’s Mitsubishi Hyper-Heat air-to-air heat pump.</p>
+<h2 id="the-small-problem">The small problem</h2>
+<p>We normally keep the studio thermostat at about 65°F, because it is frequently unoccupied if my wife is busy doing other things and we don’t have guests (which we don’t often have). That is fine for the building, and it keeps propane use down. It is also just a tad chilly for my wife when she heads over there to work.</p>
+<p>The slab can’t fix that quickly. Six inches of concrete is a wonderful place to store heat, but it takes hours to move the room a few degrees. And we don’t want to burn propane just to take the chill off, or fire up the wood stove (which is primarily used for aesthetics or when we just want that warm, wood stove feeling and don’t mind dealing with the mess and work associated with it).</p>
+<h2 id="two-tools">Two tools, two different jobs</h2>
+<p>The heat pump (which was installed primarily for cooling, at least initially) and the slab are good at opposite things.</p>
+<ul>
+<li><strong>The heat pump is fast.</strong> It heats the air, so it can take the studio from 65°F to a comfortable 70 or 71°F early in the morning without much fuss or time.</li>
+<li><strong>The slab is slow, but it remembers.</strong> Whatever heat we put into it during the day comes back out for hours afterward. It is a battery, just one that stores heat instead of electricity. And a warm slab feels great on a cold day, even in bare feet.</li>
+</ul>
+<p>So, we use each for what it does best. Early in the morning the heat pump brings the room up to temperature. Once the sun is doing its thing, Home Assistant starts a supercharging session and the electric elements in the buffer tank start pushing solar heat into the slab. When the room is comfortable and likely to stay that way, we shut the heat pump off and let the session keep banking heat in the concrete.</p>
+<p>For now, I switch the heat pump on and off myself, through a SwitchBot infrared controller. But that is about to change. Because a similar unit has worked so well for the Mitsubishi Ecodan air-to-water heat pump in the house, we are ordering a ProtoArt controller that talks to Home Assistant and the heat pump locally (no cloud needed), so the heat pump can join the same automation that already runs the slab sessions. I expect to install it later this winter.</p>
+<h2 id="what-it-looks-like">What it looks like</h2>
+<p>The picture at the top of this post is the studio’s Victron system with both the heat pump and the buffer tank heaters running. The heat pump is warming the building and the supercharging session is heating the slab. Almost nothing else is using electricity because no one is in the building. AC loads are 6,125 W. The panels are making 7,385 W, so they are carrying all of it, and the batteries are still picking up about 400 W.</p>
+<p>But we want to recharge the batteries during this short December day, so here it is after we shut the heat pump off, with only the supercharging session running.</p>
+<figure><img src="/images/posts/heat-pump-warm-slab-slab-only.jpg" alt="Victron display with only the supercharging session running, 4,735 W of AC loads"></figure>
+<p>AC loads drop to 4,735 W, nearly all of it the roughly 4,600 W of tank elements. The panels are making 6,985 W, and now almost 1,800 W is going into the batteries. The difference between the two pictures, about 1,400 W, is roughly what the heat pump was drawing. (The two were taken at different moments, so call that approximate.)</p>
+<p>In both pictures the inverters are running the whole show from the sun, with no generator or outside power involved, and the batteries are gaining rather than losing.</p>
+<h2 id="what-it-buys-us">What it buys us</h2>
+<p>Two things.</p>
+<p><strong>Evenings.</strong> Once the sun is gone, the slab keeps giving back the heat we stored in it. To a large degree, that lets us avoid running the heat pump or the propane boiler during the evening hours.</p>
+<p><strong>Cloudy days.</strong> With heat banked in the slab, the studio either stays reasonably comfortable on its own, 65°F or better, or stays close enough that a short run of the heat pump finishes the job. Either way the boiler mostly sits there with nothing to do, which is exactly how we like it. We do need to use propane sometimes to keep the slab warm, like after a long period of clouds and little sun, but this has allowed us to reduce use of it dramatically.</p>
+<h2 id="why-not-just-one">Why not just one or the other?</h2>
+<p>To be fair to the heat pump, it could do this job by itself. It is a Mitsubishi with Hyper-Heat, and it is completely capable of heating that building on its own, easily, even at below-zero temperatures. We don’t routinely use it that way for a simple reason:&nbsp; We like the feel of a warm floor, and the hydronic radiant slab gives us that. Heating only with the heat pump after dark would also mean pulling from the batteries. The slab alone stores heat beautifully, but it is too slow to make a chilly room comfortable by the time someone wants to sit down and work. Together, the heat pump gives us comfort right now, and the slab turns a sunny day into a warm evening and a head start on tomorrow. Each one covers the other’s weak spot.</p>
+<p>I wanted to post this information because I think people often think they need to have one or the other when it comes to different types of heating systems. The reality is, you can derive benefit from two different types of systems if you’re willing to fork over some extra dollars to have both. Living in Maine, we have always had two sources of heat for our buildings because if a heating system goes down during a cold spell, it can create real problems in our climate. And when one of those systems can also be used to make a building comfortable on a muggy summer day, having both is a great way to have system redundancy with added benefits. I hope this information is useful to some of you. Having this type of heating design is certainly useful to us.</p>
+</article>
+</main>
+<footer class="sitefoot">&copy; 2022&ndash;2026 Madcodger. All rights reserved. &middot; <a href="/privacy-policy/">Privacy Policy</a></footer>
+</body>
+</html>
