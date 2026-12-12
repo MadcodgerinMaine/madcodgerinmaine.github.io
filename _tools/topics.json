@@ -1,0 +1,35 @@
+{
+  "_note": "Topic groups for the title lists. Posts not listed here fall under 'Other posts'. Sections with no groups show one flat list.",
+  "living-off-grid": [
+    ["Heating with sunshine", [
+      "propane-backup-false-start",
+      "ten-weeks-of-maine-heating",
+      "air-air-heat-pump-and-a-warm-slab",
+      "how-home-assistant-referees-ev-charging-slab-heating",
+      "supercharging-a-radiant-slab",
+      "beauty-of-thermal-mass",
+      "nerdy-buffer-tank-experiment"
+    ]],
+    ["Our solar systems and buildings", [
+      "victron-year-in-review-2026-gym",
+      "victron-year-in-review-2026",
+      "blog-the-barnpartment-system",
+      "the-adu-people-wont-do-an-off-grid-building"
+    ]],
+    ["Monitoring and data", [
+      "2026-solar-power-data",
+      "our-2025-production-and-energy-use",
+      "pv-tracker-sheet",
+      "monitoring-office-system",
+      "tracking-our-pv-system",
+      "blog-monitoring-use-of-electricity"
+    ]],
+    ["Life off grid", [
+      "one-year-no-generator-needed",
+      "not-dependent",
+      "off-grid-has-become-pleasantly-boring"
+    ]]
+  ],
+  "growing-building": [],
+  "opinions-rants": []
+}

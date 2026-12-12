@@ -46,6 +46,21 @@
   .datalinks a { font-weight: 500; }
   footer { background: #274e36; color: #e9efe9; text-align: center; padding: 26px 20px; font-size: 13px; }
   footer a { color: #e9efe9; }
+
+  /* Latest posts strip */
+  .latest { margin-bottom: 60px; }
+  .latest h2 { font-size: 28px; font-weight: 500; margin-bottom: 18px; }
+  .latest-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  @media (max-width: 760px) { .latest-cols { grid-template-columns: 1fr; } }
+  .latest-col { background: #f6f4ee; border: 1px solid #e3ddcc; border-radius: 6px; padding: 14px 18px; }
+  .latest-col h3 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+  .latest-col h3 a { color: #274e36; text-decoration: none; }
+  .latest-col ul { list-style: none; padding: 0; }
+  .latest-col li { font-size: 14.5px; line-height: 1.45; padding: 5px 0; }
+  .latest-col li a { color: #1f1f1f; text-decoration: none; }
+  .latest-col a:hover { text-decoration: underline; }
+  .latest-all { font-size: 14px; margin-top: 14px; }
+  .latest-all a { color: #1f1f1f; font-weight: 500; }
 </style>
 </head>
 <body>
@@ -57,7 +72,7 @@
     <a href="/tools-apps">Tools &amp; Apps</a>
     <a href="/living-off-grid">Living Off Grid</a>
     <a href="/growing-building">Growing + Building</a>
-    <a href="/opinions-rants">Opinions + Rants</a>
+    <a href="/opinions-rants">Opinions + Rants</a><a href="/all-posts/">All Posts</a>
     <a href="/about-me">About Me</a>
     <a href="/contact">Contact</a>
     
@@ -70,7 +85,15 @@
 </div>
 
 <main>
-  <h2>My Blogs</h2>
+  
+<!-- BEGIN:latest -->
+<section class="latest" aria-label="Latest posts">
+<h2>Latest posts</h2>
+<div class="latest-cols"><div class="latest-col"><h3><a href="/living-off-grid/">Living Off Grid</a></h3><ul><li><a href="/living-off-grid/propane-backup-false-start/">The Day After I Bragged About Using No Propane</a></li><li><a href="/living-off-grid/ten-weeks-of-maine-heating/">Ten Weeks of Maine Heating Using (Mostly) Sunshine and Cold Air</a></li></ul></div><div class="latest-col"><h3><a href="/growing-building/">Growing + Building</a></h3><ul><li><a href="/growing-building/when-i-first-started-to-hate-winter-at-the-old-house/">When I first started to hate winter at the old house</a></li><li><a href="/growing-building/blog-post-title-four-kzj9y/">Thoughts on Mud Season</a></li></ul></div><div class="latest-col"><h3><a href="/opinions-rants/">Opinions + Rants</a></h3><ul><li><a href="/opinions-rants/us-healthcare-fubar/">US Health Care:&nbsp; FUBAR</a></li><li><a href="/opinions-rants/finally-found-a-doctor/">I finally found a doctor. It shouldn&#x27;t be this hard.</a></li></ul></div></div>
+<p class="latest-all"><a href="/all-posts/">See every post, by section and topic</a></p>
+</section>
+<!-- END:latest -->
+<h2>My Blogs</h2>
   <p class="clickpic">Click anywhere on a section to go there</p>
   <div class="blogs">
     <a class="blog" href="/living-off-grid">

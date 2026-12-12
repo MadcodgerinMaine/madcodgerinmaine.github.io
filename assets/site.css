@@ -41,3 +41,17 @@ article table { border-collapse: collapse; margin: 0 0 18px; font-size: 15px; }
 article th, article td { border: 1px solid #ddd; padding: 6px 10px; vertical-align: top; text-align: left; }
 article th { background: #f5f5f5; font-weight: 500; }
 article td:first-child { white-space: nowrap; }
+
+/* Title lists (section pages and All Posts) */
+.titlelist { background: #f6f4ee; border: 1px solid #e3ddcc; border-radius: 6px; padding: 16px 20px; margin-bottom: 34px; }
+.titlelist h3 { font-size: 18px; font-weight: 500; margin-bottom: 6px; }
+.titlelist h4 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: #274e36; margin: 14px 0 4px; }
+.titlelist ul { list-style: none; padding: 0; margin: 0; }
+.titlelist li { font-size: 14.5px; line-height: 1.5; padding: 3px 0; }
+.titlelist li a { text-decoration: none; }
+.titlelist li a:hover { text-decoration: underline; }
+.titlelist-note { font-size: 13px; color: #666; margin-top: 12px; }
+.allposts-intro { font-size: 15px; color: #444; margin: -18px 0 26px; }
+.allposts .titlelist h2 { font-size: 22px; font-weight: 500; margin-bottom: 4px; }
+.allposts .titlelist h2 a { text-decoration: none; }
+.allposts .titlelist h3 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: #274e36; margin: 14px 0 4px; }
