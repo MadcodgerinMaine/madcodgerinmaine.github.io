@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Day After I Bragged About Using No Propane — Madcodger</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="sitehead">
+  <a href="/"><img class="navlogo" src="/images/logo.webp" alt="Madcodger"></a>
+  <nav>
+    <a href="/">Home</a><a href="/tools-apps/">Tools &amp; Apps</a><a href="/living-off-grid/">Living Off Grid</a><a href="/growing-building/">Growing + Building</a><a href="/opinions-rants/">Opinions + Rants</a><a href="/about-me/">About Me</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a>
+  </nav>
+</header>
+<main class="article">
+<p class="crumb"><a href="/living-off-grid/">&larr; Living Off Grid</a></p>
+<h1>The Day After I Bragged About Using No Propane</h1>
+<!-- LEAD IMAGE GOES HERE -->
+<article>
+<p><em>A backup heater can work exactly as designed and still be watching the wrong thing. Why a heat pump system needs dialing in, and a tune-up now and then.</em></p>
+<p>Yesterday I posted <a href="/living-off-grid/ten-weeks-of-maine-heating/">Ten Weeks of Maine Heating Using (Mostly) Sunshine and Cold Air</a>, and in it I noted, with some satisfaction, that the main house had used no propane for heat so far this season. This morning at 9:04 my phone buzzed with an alert from Home Assistant:&nbsp; "PROPANE ON." That's how life is.</p>
+<p>The run lasted eight minutes, so we are not talking about much gas. But it bugged me. It was a mild morning, about 32 °F with the sun already up, and that is not the kind of day the backup is there for. So instead of shrugging it off, I went looking for the reason. What I found is a good example of why you need to keep dialing in an air-to-water heat pump system in the first season, and why the first version of any reasonably complex Home Assistant automation is rarely the last.</p>
+<h2>A quick refresher</h2>
+<p>Our Mitsubishi Ecodan air-to-water heat pump heats a 26-gallon buffer tank, and that tank feeds the radiant slab on the ground floor of the house. The slab has two zones:&nbsp; The Foyer, kept at 67 °F, and the much larger Garage, kept at 60 °F. A Rinnai propane tankless heater is plumbed in as backup. Home Assistant decides when the Rinnai runs, and it has three reasons to start it:</p>
+<ul>
+<li><p>The house battery is getting too low to run the heat pump</p></li>
+<li><p>The Ecodan has faulted or gone missing</p></li>
+<li><p>The Ecodan is running but can't keep up</p></li>
+</ul>
+<p>That third one is where the trouble was. "Can't keep up" was defined as the tank sitting more than 7 °F below its target for 45 minutes during a call for heat, not counting minutes spent defrosting. It sounded sensible when I wrote it (with help from Claude).</p>
+<h2>My first guess was half right</h2>
+<p>When I got that alert, I suspected the Garage loops had opened after a long idle stretch (many days) and sent a slug of cold water back into the tank, and that the Ecodan had very temporarily fallen behind. The cold slug part was right. The "very temporarily" part was not. The rule already waited 45 minutes, so this was no brief dip.</p>
+<p>Before changing anything, I had Claude pull the morning's history out of Home Assistant. Here is what it showed:</p>
+<ul>
+<li><p><strong>Overnight:</strong>&nbsp; No heat calls. The tank sat idle at 85 °F, which was already below the 90 °F line where the rule starts counting (target 97, minus 7)</p></li>
+<li><p><strong>8:05 to 8:06:</strong>&nbsp; Foyer (66 against a 67 setpoint) and Garage (59 against 60) both called for heat within a minute of each other</p></li>
+<li><p><strong>8:14 to 8:22:</strong>&nbsp; The floor pump started. Water came back from the slab at 61 to 65 °F and pulled the tank down to about 74 °F</p></li>
+<li><p><strong>8:17 to 8:44:</strong>&nbsp; The Ecodan started, was at full compressor speed by about 8:30, and had the tank back to 85 °F by 8:44, where it leveled off</p></li>
+<li><p><strong>8:49 to 8:52:</strong>&nbsp; A defrost cycle knocked the tank back down to about 74 °F</p></li>
+<li><p><strong>9:04:</strong>&nbsp; The counter hit 45 minutes with the tank at 80 °F and the Ecodan still flat out. Propane on. D’Oh!</p></li>
+<li><p><strong>9:12:</strong>&nbsp; Propane off, tank at 97 °F</p></li>
+</ul>
+<h2>The rule was watching the wrong thing</h2>
+<p>Look at that timeline again and you see that nothing was really wrong. The heat pump was running at full output, which is exactly what I want it doing on a sunny morning. Both rooms were one degree under their setpoints. Nobody was cold. The tank was low only because every bit of heat the Ecodan made was going straight into a big, cool slab of concrete that had sat for many days with no warm water running through it.</p>
+<p>In other words, the backup worked as designed, but it was designed around the wrong measurement. Tank temperature is only a stand-in. What matters is whether the rooms are warm. A low tank while the heat pump pours everything it has into a cold slab is not a failure, but rather the system doing its job.</p>
+<h2>Why a longer timer was not the answer</h2>
+<p>The obvious fix was to make the rule more patient (maybe 120 minutes instead of 45?). The data says that would not have worked. With the Ecodan flat out, the tank leveled off at 85 °F, still below the 90 °F line, and it could sit there for hours while a cold Garage slab soaks up heat. A longer timer would only have delayed the propane, not prevented it.</p>
+<p>I kicked around a few other ideas with Claude:&nbsp; A grace period of a couple of hours whenever the Garage starts calling, counting minutes only while the tank is actually falling, a lower trigger temperature during Garage calls, and short daily Garage runs on sunny days to keep the slug of cold water smaller. Any of them might have helped, but none of them went at the real problem.</p>
+<h2>The new rule</h2>
+<p>"Can't keep up" now needs two things. The tank must still be low for 45 minutes, and there must be a real need, meaning any one of:</p>
+<ul>
+<li><p>The Garage is calling and is 3 °F or more under its setpoint</p></li>
+<li><p>The Foyer is calling and is 2 °F or more under its setpoint</p></li>
+<li><p>A thermostat reading is missing, in which case it falls back to the old tank-only rule</p></li>
+<li><p>The tank has been below 70 °F for 10 minutes</p></li>
+</ul>
+<p>That last one is the backstop for a heat pump that is running but making no heat. It has a 10-minute hold because the defrost dip we saw lasted about 8, and I did not want a routine defrost to light the Rinnai. The battery and fault rules are unchanged.</p>
+<p>The change went live at 10:04 AM, with the old counter already at 41 minutes. At 10:10 the counter reached 45 and simply held there. No room was cold, the Rinnai pump stayed off, and the tank was at 87 °F and rising with the Ecodan running. The old rule would have burned propane a second time at about 10:09. Yes! This is what I wanted.</p>
+<h2>What about real cold?</h2>
+<p>A fair question is whether this makes the backup too slow when it is truly needed. My thinking is that we don't arrive at 0 °F in an instant. As the weather turns colder the zones call more and more often, so the slab is already warm and is not sending back cold slugs of water, as happened today. Those cold slugs come after several mild days with the slab coasting, which is exactly the case this rule is meant to sit out.</p>
+<p>With this new approach, if the Ecodan really can't keep up in deep cold (unlikely, but not impossible), the rooms will sag and the propane will start. The tradeoff is that it starts later, and a 6-inch slab recovers slowly, so the rooms may drift a degree or two further than before. That is a small comfort lag, but not a risk to the building. In a long cold snap with too little sun, the real limit is the battery anyway, and the battery rules switch us to propane on their own.</p>
+<p>Some honest limits:&nbsp; The new room and cold-tank triggers have not yet fired in real use. The idea that the slab stays warm in steady cold comes from reasoning and one mild morning, not from a cold snap. And our thermostats report whole degrees, so 2 and 3 °F are coarse steps. I would not be surprised if we needed to adjust these numbers after the first truly cold night. We shall see…</p>
+<h2>The larger lesson</h2>
+<p>Every setting in a system like this starts as a reasonable guess. The 45-minute rule was a good guess, and it took a specific morning (idle tank, two zones calling together, a cool slab, a defrost at the wrong moment) to show where it was wrong. No amount of thinking it through in advance would likely have found that. I had to brag about not using ANY propane so far this season, and so life said, “I’ll show you!” Lesson learned.</p>
+<p>So, if you run an air-to-water heat pump with a backup, a buffer tank, or any automation at all, plan to be humble now and then, and be prepared to adjust it. The obvious fix is not always the right one. Also, ask what each rule is really trying to protect. Off grid, propane use is the thing to avoid if you can, but battery SOC and the overall building are the things to protect. Our backup rule can now tell the difference between "the slab is cold" and "the heat pump is failing”, accomplishing both. Yesterday it could not.</p>
+<p>My zero-propane streak is over, at eight minutes. D’Oh! But I can live with that, since it bought us a better rule.</p>
+</article>
+</main>
+<footer class="sitefoot">&copy; 2022&ndash;2026 Madcodger. All rights reserved. &middot; <a href="/privacy-policy/">Privacy Policy</a></footer>
+</body>
+</html>
