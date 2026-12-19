@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Puttering About — Madcodger</title>
+<meta name="description" content="Puttering About.  Things I notice around Blueberry Meadows, our off-grid place in Maine.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.journal h1 { margin-bottom: 2px; }
+.tagline { font-size: 17px; color: #555; margin-bottom: 30px; }
+.jwrap { display: grid; gap: 34px; }
+.jside { order: 2; }
+@media (min-width: 860px) { main.journal { max-width: 1040px; } .jwrap { grid-template-columns: minmax(0,1fr) 290px; align-items: start; } .jside { position: sticky; top: 20px; } }
+.jside { background: #f6f4ee; border: 1px solid #e3ddcc; border-radius: 6px; padding: 16px 18px; }
+.jside h2 { font-size: 17px; font-weight: 500; margin-bottom: 4px; }
+.jside .hint { font-size: 13px; color: #666; margin-bottom: 10px; line-height: 1.5; }
+.mhead { display: flex; align-items: center; justify-content: space-between; margin: 6px 0 6px; }
+.mhead strong { font-weight: 500; font-size: 15px; }
+.mhead button { border: 1px solid #d8d0bb; background: #fff; border-radius: 4px; min-width: 44px; min-height: 36px; font-size: 13px; font-family: inherit; cursor: pointer; }
+.mhead button:disabled { opacity: .35; cursor: default; }
+.grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center; font-size: 13px; }
+.grid .wd { font-size: 11px; font-weight: 600; color: #777; }
+.grid span, .grid button { min-height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 4px; }
+.grid span.d { color: #aaa; }
+.grid button { border: 0; background: #274e36; color: #fff; font-weight: 500; font-family: inherit; font-size: 13px; cursor: pointer; }
+.grid button[aria-pressed="true"] { outline: 2px solid #1f1f1f; outline-offset: 1px; }
+.years { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.years button { border: 1px solid #d8d0bb; background: #fff; border-radius: 4px; padding: 4px 10px; min-height: 34px; font-family: inherit; font-size: 13px; cursor: pointer; }
+.years button[aria-pressed="true"] { background: #274e36; color: #fff; border-color: #274e36; }
+.jside label { display: block; font-size: 13px; font-weight: 500; margin: 16px 0 4px; }
+.jside input { width: 100%; font-family: inherit; font-size: 15px; padding: 8px 10px; border: 1px solid #d8d0bb; border-radius: 4px; }
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 16px; margin-bottom: 14px; }
+.bar h2 { font-size: 20px; font-weight: 500; }
+.link { border: 0; background: none; padding: 0; min-height: 40px; text-decoration: underline; text-underline-offset: 3px; font-family: inherit; font-weight: 500; font-size: 15px; color: #274e36; cursor: pointer; }
+.entry { padding-bottom: 24px; margin-bottom: 26px; border-bottom: 1px solid #e6e6e6; }
+.entry h3 { font-size: 18px; font-weight: 600; margin-bottom: 6px; }
+.entry p { max-width: 64ch; margin-bottom: 12px; }
+.entry img { width: 100%; max-width: 560px; height: auto; border-radius: 3px; margin-top: 6px; display: block; }
+.back { background: #f6f4ee; border: 1px solid #e3ddcc; border-radius: 6px; padding: 16px 18px; margin-bottom: 26px; }
+.back h2 { font-size: 17px; font-weight: 500; margin-bottom: 4px; }
+.back button { display: block; width: 100%; text-align: left; background: none; border: 0; border-top: 1px solid #e3ddcc; padding: 10px 0; font-family: inherit; font-size: 15px; line-height: 1.5; cursor: pointer; }
+.back button:first-of-type { border-top: 0; }
+.back strong { display: block; font-weight: 600; color: #274e36; }
+.none { color: #555; }
+</style>
+</head>
+<body>
+<header class="sitehead">
+  <a href="/"><img class="navlogo" src="/images/logo.webp" alt="Madcodger"></a>
+  <nav>
+    <a href="/">Home</a><a href="/tools-apps/">Tools &amp; Apps</a><a href="/living-off-grid/">Living Off Grid</a><a href="/growing-building/">Growing + Building</a><a href="/opinions-rants/">Opinions + Rants</a><a href="/puttering-about/">Puttering About</a><a href="/all-posts/">All Posts</a><a href="/about-me/">About Me</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a>
+  </nav>
+</header>
+<main class="journal">
+<h1>Puttering About</h1>
+<p class="tagline">Things I notice</p>
+<div class="jwrap">
+<aside class="jside">
+  <h2>Look back</h2>
+  <p class="hint">Green days have an entry.  Tap one to read it.</p>
+  <div class="mhead"><button id="prev" aria-label="Previous month">Prev</button><strong id="month"></strong><button id="next" aria-label="Next month">Next</button></div>
+  <div class="grid" id="grid"></div>
+  <div class="years" id="years"></div>
+  <label for="q">Search entries</label>
+  <input id="q" type="search" placeholder="snow, garlic, frost">
+</aside>
+<section id="feed" aria-live="polite"></section>
+</div>
+</main>
+<footer class="sitefoot">&copy; 2022&ndash;2026 Madcodger. All rights reserved. &middot; <a href="/privacy-policy/">Privacy Policy</a></footer>
+<script src="entries.js"></script>
+<script>
+(function(){
+const E = (window.ENTRIES || []).slice().sort((a,b) => a.date < b.date ? 1 : -1);
+const $ = id => document.getElementById(id);
+const M = 'January February March April May June July August September October November December'.split(' ');
+const dt = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const long = s => dt(s).toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric', year:'numeric'});
+const esc = t => t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const two = t => esc(t).replace(/([.?!:])  /g, '$1&nbsp; ');
+const paras = t => t.split(/\n\s*\n/).map(p => `<p>${two(p.trim())}</p>`).join('');
+const YEARS = [...new Set(E.map(e => +e.date.slice(0,4)))].sort();
+const first = E.length ? dt(E[E.length-1].date) : new Date();
+const last = E.length ? dt(E[0].date) : new Date();
+let y = last.getFullYear(), m = last.getMonth(), sel = null, q = '', n = 7;
+const card = e => `<article class="entry"><h3>${long(e.date)}</h3>${paras(e.text)}${e.photo ? `<img src="${e.photo}" alt="${esc(e.alt||'')}" loading="lazy">` : ''}</article>`;
+const around = s => { const a = dt(s); return E.filter(e => { if (e.date.slice(0,4) === s.slice(0,4)) return false; const b = dt(e.date);
+  return [-1,0,1].some(o => Math.abs(new Date(a.getFullYear()+o, b.getMonth(), b.getDate()) - a) <= 7.1*864e5); }); };
+const look = s => { if (YEARS.length < 2) return ''; const l = around(s);
+  return `<div class="back"><h2>Around this date in other years</h2>${l.length ? l.map(e => `<button data-d="${e.date}"><strong>${M[dt(e.date).getMonth()]} ${dt(e.date).getDate()}, ${e.date.slice(0,4)}</strong><span>${two(e.text.split(/\n/)[0].slice(0,160))}</span></button>`).join('') : '<p class="none">Nothing within a week of this date in other years.</p>'}</div>`; };
+function feed(){
+  let h;
+  if (sel) { const i = E.findIndex(e => e.date === sel);
+    h = `<div class="bar"><button class="link" data-a="latest">Back to latest entries</button></div>${card(E[i])}${look(sel)}<div class="bar">${E[i+1] ? `<button class="link" data-d="${E[i+1].date}">Earlier entry</button>` : '<span></span>'}${E[i-1] ? `<button class="link" data-d="${E[i-1].date}">Later entry</button>` : ''}</div>`;
+  } else { const f = E.filter(e => !q || (e.text + ' ' + long(e.date)).toLowerCase().includes(q));
+    h = `<div class="bar"><h2>${q ? f.length + (f.length === 1 ? ' entry' : ' entries') + ' found' : 'Latest entries'}</h2>${q ? '<button class="link" data-a="latest">Clear</button>' : ''}</div>`;
+    const cards = f.slice(0,n).map(card); if (!q && E.length) { const lk = look(E[0].date); if (lk) cards.splice(1,0,lk); }
+    h += cards.join('') || '<p class="none">No entries match.  Try a different word.</p>';
+    if (f.length > n) h += '<button class="link" data-a="more">Show older entries</button>'; }
+  $('feed').innerHTML = h;
+}
+function cal(){
+  $('month').textContent = M[m] + ' ' + y;
+  $('years').innerHTML = YEARS.length > 1 ? YEARS.map(v => `<button data-y="${v}" aria-pressed="${v===y}">${v}</button>`).join('') : '';
+  const lead = new Date(y,m,1).getDay(), days = new Date(y,m+1,0).getDate();
+  let h = 'SMTWTFS'.split('').map(c => `<span class="wd">${c}</span>`).join('') + '<span></span>'.repeat(lead);
+  for (let d = 1; d <= days; d++) { const s = `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    h += E.some(e => e.date === s) ? `<button data-d="${s}" aria-pressed="${s===sel}" aria-label="${long(s)}">${d}</button>` : `<span class="d">${d}</span>`; }
+  $('grid').innerHTML = h;
+  $('prev').disabled = y < first.getFullYear() || (y === first.getFullYear() && m <= first.getMonth());
+  $('next').disabled = y > last.getFullYear() || (y === last.getFullYear() && m >= last.getMonth());
+}
+const top = () => { const r = $('feed').getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight*.6) $('feed').scrollIntoView({block:'start'}); };
+const open = d => { sel = d; y = +d.slice(0,4); m = +d.slice(5,7)-1; cal(); feed(); top(); };
+const latest = () => { sel = null; q = ''; n = 7; $('q').value = ''; y = last.getFullYear(); m = last.getMonth(); cal(); feed(); top(); };
+document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const D = b.dataset;
+  if (D.d) open(D.d); else if (D.y) { y = +D.y; cal(); } else if (D.a === 'latest') latest(); else if (D.a === 'more') { n += 7; feed(); }
+  else if (b.id === 'prev') { if (--m < 0) { m = 11; y--; } cal(); } else if (b.id === 'next') { if (++m > 11) { m = 0; y++; } cal(); } });
+$('q').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); sel = null; n = 7; feed(); });
+const h = location.hash.slice(1); if (/^\d{4}-\d\d-\d\d$/.test(h) && E.some(e => e.date === h)) open(h); else { cal(); feed(); }
+})();
+</script>
+</body>
+</html>
