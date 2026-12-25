@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>We Cut Our Propane Use by More Than Half. Probably a Lot More. — Madcodger</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="sitehead">
+  <a href="/"><img class="navlogo" src="/images/logo.webp" alt="Madcodger"></a>
+  <nav>
+    <a href="/">Home</a><a href="/tools-apps/">Tools &amp; Apps</a><a href="/living-off-grid/">Living Off Grid</a><a href="/growing-building/">Growing + Building</a><a href="/opinions-rants/">Opinions + Rants</a><a href="/puttering-about/">Puttering About</a><a href="/all-posts/">All Posts</a><a href="/about-me/">About Me</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a>
+  </nav>
+</header>
+<main class="article">
+<p class="crumb"><a href="/living-off-grid/">&larr; Living Off Grid</a></p>
+<h1>We Cut Our Propane Use by More Than Half. Probably a Lot More.</h1>
+<article>
+<p>The propane truck came up our driveway on December 23, for the first time this heating season. Being the kind of person who keeps a spreadsheet of propane deliveries, I went straight to it to see how we are doing.</p>
+<p>The premise behind much of what I have been writing about here is simple:&nbsp; Burn less propane, and heat instead with sunshine we already collect and heat that already exists in the outdoor air. Heat pumps move the second kind, and our solar panels power the heat pumps. Counters in Home Assistant are nice, but a delivery slip is hard to argue with. So, is it working?</p>
+<h2>What the delivery slips say</h2>
+<p>Three of our buildings have propane heat. Here are the gallons delivered by December 23 of last season, and of this one:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Building</strong></th>
+<th><strong>Last season</strong></th>
+<th><strong>This season</strong></th>
+<th><strong>Change</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>House</td>
+<td>136.4 gal</td>
+<td>40.3 gal</td>
+<td>Down 70%</td>
+</tr>
+<tr class="even">
+<td>Gym</td>
+<td>49.9 gal</td>
+<td>23.4 gal</td>
+<td>Down 53%</td>
+</tr>
+<tr class="odd">
+<td>Studio</td>
+<td>81.8 gal</td>
+<td>55.1 gal</td>
+<td>Down 33%</td>
+</tr>
+<tr class="even">
+<td><strong>Total</strong></td>
+<td><strong>268.1 gal</strong></td>
+<td><strong>118.8 gal</strong></td>
+<td><strong>Down 56%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The cost went from $511.80 to $274.31. That is a drop of 46%, less than the drop in gallons, because the price went from $1.909 to $2.309 per gallon. Our propane got 21% more expensive, which is one more good reason to use less of it.</p>
+<h2>But wasn’t it a warmer fall?</h2>
+<p>Yes, it was, and that matters. The usual way to account for it is with heating degree days, which add up how far each day’s average temperature falls below 65°F. I used the daily numbers for the airport in Augusta. From October 18 to December 23, there were about 21% fewer of them this year than last.</p>
+<p>After adjusting for weather, we are using at least 51% less propane than last season. Mild weather helped a little, but most of the savings are real.</p>
+<h2>The number that didn’t add up</h2>
+<p>Here is where it got interesting. Two weeks ago I wrote that <a href="/living-off-grid/ten-weeks-of-maine-heating/">the house had burned no propane for heat</a> in the first ten weeks of the season. The next day it <a href="/living-off-grid/propane-backup-false-start/">ran for eight minutes</a>, just to keep me humble. So how did the house tank take 40.3 gallons?</p>
+<p>A propane delivery only tells you how much was burned since the last time the tank was filled. For us, that was March 26. So we went back through the power history of the house’s Rinnai propane heater in Home Assistant. It ran every single day from that March fill until May 12, and then it stopped. Between then and now it has run on just three days:&nbsp; Two short tests and that eight-minute surprise.</p>
+<p>In other words, nearly all of those 40 gallons kept us warm last spring, before our Mitsubishi Ecodan air-to-water heat pump took over the job. The delivery slip and Home Assistant were both right. They were just answering different questions.</p>
+<h2>What we have burned since October 1</h2>
+<p>If I count only this heating season, the picture looks more like this:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Building</strong></th>
+<th><strong>Propane for heat since October 1</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>House</td>
+<td>Less than 1 gallon</td>
+</tr>
+<tr class="even">
+<td>Studio</td>
+<td>4 to 17 gallons</td>
+</tr>
+<tr class="odd">
+<td>Gym</td>
+<td>23.4 gallons at most</td>
+</tr>
+<tr class="even">
+<td><strong>Total</strong></td>
+<td><strong>41 gallons at most</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The studio number is a range because I know how long its boiler ran (about 26 hours) but not how hard it was firing. The gym has no run-time counter that goes back to October, so I am charging its entire delivery to this season, even though some of it was surely burned last spring.</p>
+<p>Even with every one of those counted against us, that is about 85% less than the 268 gallons delivered by this point last season.</p>
+<h2>Where the heat comes from now</h2>
+<ul>
+<li><p><strong>The house:</strong>&nbsp; The Ecodan heats the slab under our garage and foyer. It has used about 546 kWh of electricity since October 1. I estimate the heat it moved would have taken roughly 70 gallons of propane to make.</p></li>
+<li><p><strong>The studio:</strong>&nbsp; On sunny days, surplus solar power heats the buffer tank that feeds the slab, a trick I described in <a href="/living-off-grid/supercharging-a-radiant-slab/">Supercharging a Radiant Slab with Off-Grid Solar</a>. That has put about 665 kWh into the system so far, or roughly 26 gallons’ worth of heat. The propane boiler covers the long gray stretches.</p></li>
+<li><p><strong>The gym:</strong>&nbsp; A small mini-split does the work when there is sun to run it. A propane wall furnace backs it up, coming on at 50°F and going off at 55°F.</p></li>
+</ul>
+<h2>Some honest limits</h2>
+<p>Two seasons is not much of a track record, and each one is different. Augusta’s weather is not exactly our weather. We don’t use every building the same way we did last year, either:&nbsp; The gym was my office until October, and the studio is getting more use this winter. And the two estimates of propane avoided are just that, estimates.</p>
+<p>The big one, of course, is that January and February are still ahead of us. The cold gets serious, and when we get several gray days in a row, the batteries need protecting more than my propane statistics do. We will burn some propane. That is exactly what it is there for.</p>
+<h2>Why bother?</h2>
+<p>The $237 is nice, but it is not the reason. I can’t make propane. Somebody has to pump it, process it, and drive it up our driveway in a Maine winter. Sunshine and outdoor air show up on their own. Every gallon we don’t burn is a gallon that stays in the tank for the day we really need it.</p>
+<p>I’ll report back after the next delivery. I’m hoping that is a good long while from now.</p>
+</article>
+</main>
+<footer class="sitefoot">&copy; 2022&ndash;2026 Madcodger. All rights reserved. &middot; <a href="/privacy-policy/">Privacy Policy</a></footer>
+</body>
+</html>
