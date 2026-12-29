@@ -1,5 +1,6 @@
 // Puttering About entries, newest first.
 // Each entry: date (YYYY-MM-DD), text (paragraphs separated by a blank line), optional photo (path) and alt.
+// Two spaces between sentences; after a closing quote mark, use \u00a0 and a space.
 window.ENTRIES = [
 {
   date: "2026-12-28",
